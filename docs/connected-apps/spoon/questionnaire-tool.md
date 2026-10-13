@@ -23,6 +23,21 @@ analysis.
 !!! note "Figure 2.1 — Questionnaire Tool (citizen view) showing no responded questionnaires yet"
     ![Questionnaire Tool, citizen view](../../assets/questionnaire-citizen.png)
 
+## Install on mobile
+
+To install it on a mobile device follow these steps:
+
+!!! info dx-fit "Scan the QR code with your phone camera"
+    ![Questionnaire Tool QR code](../../assets/questionnaire-qr.png){ width="260" }
+
+### iOS
+
+**Share button |↑| → "Add to Home Screen"**
+
+### Android
+
+**Menu button ⋮ → "Add to Home Screen" or "Install app"**
+
 ## Managing questionnaires
 
 The home page lists all questionnaires. Each card displays:

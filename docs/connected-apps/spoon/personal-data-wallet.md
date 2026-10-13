@@ -19,6 +19,21 @@ habits, food-label attitudes, dietary preferences, sustainability factors).
 You can connect the wallet to the SPOON Dashboard and other apps, and at any point review what data
 you have shared and with whom via [DashboardU](../../data-subjects/dashboardu.md).
 
+## Install on mobile
+
+To install it on a mobile device follow these steps:
+
+!!! info dx-fit "Scan the QR code with your phone camera"
+    ![Personal Data Wallet QR code](../../assets/wallet-qr.png){ width="260" }
+
+### iOS
+
+**Share button |↑| → "Add to Home Screen"**
+
+### Android
+
+**Menu button ⋮ → "Add to Home Screen" or "Install app"**
+
 ## Getting started
 
 1. Navigate to [https://wallet.datau.jibe.cloud](https://wallet.datau.jibe.cloud), or open it from

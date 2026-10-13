@@ -18,6 +18,21 @@ information is automatically anonymised before storage, preserving analytical va
 GDPR-compliant. Current datasets include studies from multiple European cities such as Thessaloniki,
 covering topics like demographics, food planning, and digital toolset usage.
 
+## Install on mobile
+
+To install it on a mobile device follow these steps:
+
+!!! info dx-fit "Scan the QR code with your phone camera"
+    ![Spoon Data Lake QR code](../../assets/data-lake-qr.png){ width="260" }
+
+### iOS
+
+**Share button |↑| → "Add to Home Screen"**
+
+### Android
+
+**Menu button ⋮ → "Add to Home Screen" or "Install app"**
+
 ## Getting started
 
 1. Navigate to [https://lake.datau.jibe.cloud](https://lake.datau.jibe.cloud).

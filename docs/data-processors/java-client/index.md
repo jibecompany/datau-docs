@@ -9,10 +9,10 @@ The **ProxyU Java Client (SDK)** lets your JVM application integrate with the Da
 correlate with data subjects, request permission for specific data, and receive that data through
 callbacks — all over a secure gRPC + mTLS channel to a ProxyU instance.
 
-!!! note "Requirements"
+!!! question "Requirements"
     - **Java 17**
-    - A ProxyU server endpoint and TLS certificates issued by the DataU CA (contact
-      [datau.support@jibecompany.com](mailto:datau.support@jibecompany.com)).
+    - To integrate you'll need a ProxyU server endpoint and TLS certificates issued by the DataU CA.
+    Contact **[datau.support@jibecompany.com](mailto:datau.support@jibecompany.com)** to get set up.
 
 ## Downloads
 
@@ -44,10 +44,10 @@ Integrate the SDK directly into your own application.
 3. Set these properties in your `application.properties`:
 
     ```properties
-    proxyU.host=proxyu:9365            # FQDN and port of your proxyU instance
-    proxyU.privateKey=path/to/proxyu.key
-    proxyU.certificate=path/to/proxyu.pem
-    proxyU.rootCertificate=path/to/root.crt
+    proxyU.host=proxyu:9365                      # proxyU FQDN and port/server endpoint you got from the support team
+    proxyU.privateKey=path/to/proxyu.key         # private key for the mTLS connection
+    proxyU.certificate=path/to/proxyu.pem        # public key for the mTLS connection
+    proxyU.rootCertificate=path/to/root.crt      # root certificate for trust
     ```
 
 4. Implement the **`ProxyUClientStorage`** interface — provide your own custom DB implementation.
@@ -235,14 +235,31 @@ sequenceDiagram
 
 Use `proxyUClient#createPermissionRequestMessage` to create a permission message. Its parameters:
 
-| Parameter | How to build it                                                                                                                         |
-| --- |-----------------------------------------------------------------------------------------------------------------------------------------|
-| **subject** | The ID of the Data Subject - public key received in `ClientCallbacks#onPublicKeyReceived` after the `correlation` flow is completed.    |
+| Parameter | How to build it |
+| --- | --- |
+| **subject** | The ID of the Data Subject - public key received in `ClientCallbacks#onPublicKeyReceived` after the `correlation` flow is completed. |
 | **data** | The ID of the data type to request from the Data Subject - One of the UUIDs present in the Data Identification Graph. [See below](#getting-the-data-id). |
-| **process** | Not yet implemented — you can send a random UUID.                                                                                            |
-| **policy** | The SHA3-256 file hash (Hex) of the Terms & Conditions document.                                                                        |
-| **reason** | Not yet implemented — you can send a random UUID.                                                                                       |
-| **rewardPoints** | Number of points awarded to the Data Subject on granting consent. Set to `0` to skip rewards.                                           |
+| **process** | Not yet implemented — you can send a random UUID. |
+| **reason** | Not yet implemented — you can send a random UUID. |
+| **policy** | The SHA3-256 file hash (Hex) of the Terms & Conditions document. |
+| **from** | Unix UTC timestamp **in seconds** from which the permission is valid. |
+| **until** | Unix UTC timestamp **in seconds** until which the permission is valid. |
+| **amount** | Not yet implemented — send `0`. |
+| **level** | Not yet implemented — send `0`. |
+| **rewardPoints** | Number of points awarded to the Data Subject on granting consent. Set to `0` to skip rewards. |
+
+The parameters are positional and listed above in call order.
+
+!!! warning "`from` and `until` are in seconds, not milliseconds"
+    They are decoded with `Instant.ofEpochSecond`, so use
+    `Instant.now().getEpochSecond()` — passing `System.currentTimeMillis()` yields a
+    timestamp tens of thousands of years in the future and the permission will not
+    behave as you expect.
+
+    ```java
+    long from  = Instant.now().getEpochSecond();
+    long until = Instant.now().plus(30, ChronoUnit.DAYS).getEpochSecond();
+    ```
 
 #### Getting the Data ID
 
@@ -387,7 +404,7 @@ points in a rewards catalog you host.
         ![Rewards catalog](../../assets/rewards-catalog.png)
 
     If you want to offer different points for different data, add a rewards configurator to your
-    app that stores a points-per-data-type (UUID) configuration in your database. When you create a
+    app that stores a points-per-data-type configuration in your database. When you create a
     permission request for that data type, look up the configured points and set `rewardPoints`
     accordingly.
 

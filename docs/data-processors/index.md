@@ -29,8 +29,8 @@ At a high level:
 
 1. Your app creates a **correlation message** and shows it to the subject (QR code or DashboardU
    link).
-2. The subject consumes it in DashboardU; your app receives their **public key** via a callback.
-3. Your app creates a **permission message** for a specific data field and shows it to the subject.
+2. The subject consumes it in DashboardU; your app receives their DataU identifier (a **public key**) via a callback.
+3. Your app creates a **permission message** with that identifier and for a specific data field and shows it to the subject.
 4. The subject approves in DashboardU; your app receives the **granted status** and the **data** via
    callbacks.
 
@@ -67,7 +67,3 @@ Pick the client that matches your stack.
     [:octicons-arrow-right-24: Other languages](other-languages/index.md)
 
 </div>
-
-!!! question "Need access?"
-    To integrate you'll need a ProxyU server endpoint and TLS certificates issued by the DataU CA.
-    Contact **[datau.support@jibecompany.com](mailto:datau.support@jibecompany.com)** to get set up.

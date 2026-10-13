@@ -10,6 +10,21 @@ After you log in with a DataU account, the Home Dashboard automatically displays
 relevant to your account role**. Everyone — researchers and citizens alike — uses the same URL and
 login page.
 
+## Install on mobile
+
+To install it on a mobile device follow these steps:
+
+!!! info dx-fit "Scan the QR code with your phone camera"
+    ![SPOON Dashboard QR code](../../assets/spoon-dashboard-qr.png){ width="260" }
+
+### iOS
+
+**Share button |↑| → "Add to Home Screen"**
+
+### Android
+
+**Menu button ⋮ → "Add to Home Screen" or "Install app"**
+
 ## Getting started
 
 ### Accessing the Dashboard
