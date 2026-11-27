@@ -56,10 +56,14 @@ catch a bad device match or a missing dead band cheaply.
    exceeds notch + clearance, nothing is shifted.
 4. **Shifts the content down** by the shortfall, and pays for it by deleting the
    same number of rows from the largest band of dead space — a run of rows that
-   are all one flat colour. **This keeps the original pixel dimensions**, which
+   are identical to each other (one flat colour, or the same mix of colours repeated, such as rows of empty page beside a sidebar). **This keeps the original pixel dimensions**, which
    matters: `frames` identifies devices by exact size, so growing the image
    would break detection.
 5. **Frames it** — `frames frame --color <black> --output <dir>`.
+6. **Closes any gap under the screen.** Some bezels (MacBook Pro M5 16) have a
+   screen opening ~10px taller than the screenshot, leaving a transparent strip
+   that viewers render as a checkerboard. The screenshot's last row is extended
+   down to the bezel.
 
 ## Black frames
 
@@ -87,7 +91,7 @@ already black, so that is correct and not an error.
   whole folder.
 - **Inputs are never modified.** The shifted intermediate goes to a temp file
   and is deleted, unless `--keep-padded`.
-- **No dead space is a hard stop.** If the image has no flat band big enough,
+- **No dead space is a hard stop.** If the image has no band of identical rows big enough,
   it skips the file and says so rather than guessing. `--allow-resize` appends
   rows instead, but that changes the height and `frames` may then fail to match
   the device — the message says as much.

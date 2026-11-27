@@ -121,32 +121,30 @@ def clear_top_rows(im: Image.Image) -> int:
 
 
 def uniform_bands(im: Image.Image, min_len: int, below: int = 0):
-    """Runs of rows that are all one flat colour, as (start, end, length).
+    """Runs of identical rows, as (start, end, length).
 
-    A row must be flat left-to-right *and* match the colour the band started
-    with. Without that second test a run could straddle a colour boundary --
-    two flat regions of different colours -- and cutting rows there would
-    delete a real edge rather than dead space.
+    Every row in a band must equal the band's first row, column by column. A
+    flat colour band qualifies, but so does dead space beside a sidebar or
+    under a two-column layout -- rows that are not one colour yet repeat
+    exactly. Deleting such rows is lossless, and because each row is compared
+    to the band's *first* row, a run can never straddle a real edge.
     """
     rgb = im.convert("RGB")
     width, height = rgb.size
     px = rgb.load()
     xs = list(range(SAMPLE_STEP, max(width - SAMPLE_STEP, SAMPLE_STEP + 1), SAMPLE_STEP))
-    bands, start, band_color = [], None, None
+    bands, start, ref = [], None, None
 
     def close(run_end):
         if start is not None and run_end - start >= min_len:
             bands.append((start, run_end, run_end - start))
 
     for y in range(below, height):
-        first = px[xs[0], y]
-        flat = all(px[x, y] == first for x in xs)
-        if flat and start is None:
-            start, band_color = y, first
-        elif start is not None and not (flat and first == band_color):
-            close(y)
-            # this row may itself begin a new band
-            start, band_color = (y, first) if flat else (None, None)
+        row = [px[x, y] for x in xs]
+        if start is not None and row == ref:
+            continue
+        close(y)
+        start, ref = y, row
     close(height)
     return sorted(bands, key=lambda b: b[2], reverse=True)
 
@@ -255,8 +253,34 @@ def process(path: Path, args, tmp: Path) -> bool:
         if not args.keep_padded:
             padded_path.unlink(missing_ok=True)
 
+    filled = fill_screen_gap(final, int(info.get("x") or 0), screen_y,
+                             int(info["width"]), int(info["height"]))
+    if filled:
+        print(f"  gap         {filled}px transparent band under the screenshot filled")
     print(f"  framed ->   {final}  ({result['frame_size']}, colour={result['color']})")
     return True
+
+
+def fill_screen_gap(framed: Path, x: int, y: int, w: int, h: int, limit: int = 40) -> int:
+    """Close a transparent band between the screenshot's bottom edge and the bezel.
+
+    Some frames (MacBook Pro M5 16) have a screen opening a few px taller than
+    the screenshot they match, leaving a see-through strip that viewers render
+    as a checkerboard. Extend the screenshot's last row down over it — only when
+    the strip is bounded by opaque bezel below, so open-bottom frames are left alone.
+    """
+    im = Image.open(framed).convert("RGBA")
+    alpha = im.getchannel("A")
+    cx, bottom = x + w // 2, y + h
+    gap = 0
+    while gap < limit and bottom + gap < im.size[1] and alpha.getpixel((cx, bottom + gap)) == 0:
+        gap += 1
+    if not gap or gap == limit or bottom + gap >= im.size[1]:
+        return 0
+    row = im.crop((x, bottom - 1, x + w, bottom))
+    im.paste(row.resize((w, gap)), (x, bottom))
+    im.save(framed, optimize=True)
+    return gap
 
 
 def main() -> int:
