@@ -34,9 +34,8 @@ analysis.
 
     **Android:** Menu button ⋮ → "Add to Home Screen" or "Install app"
 
-!!! info "Citizen view"
-    Citizens see only the questionnaires they have responded to. The view is **read-only** and shows
-    no creation options.
+## Citizen View
+Citizens see only the questionnaires they have responded to. The view is **read-only** and shows no creation options.
 
 !!! info "Figure 2.1a — Questionnaire Tool (citizen view) before it is connected to DataU"
     ![Questionnaire Tool connect prompt, web](../../assets/connect-forms-web_framed.png){ width="75%" }
@@ -48,7 +47,10 @@ analysis.
     ![Questionnaire Tool, citizen view, mobile](../../assets/forms-user-mobile_framed.png){ width="23%" }
     { .dx-pair-row }
 
-## Managing questionnaires
+## Researcher View
+Researchers are able to create, share and view all the responses for a questionnaire
+
+### Managing questionnaires
 
 The home page lists all questionnaires. Each card displays:
 
@@ -69,7 +71,7 @@ The home page lists all questionnaires. Each card displays:
     ![Questionnaire Tool home, researcher, mobile](../../assets/forms-researcher-mobile_framed.png){ width="23%" }
     { .dx-pair-row }
 
-## Building a questionnaire
+### Building a questionnaire
 
 Click **Create a new Questionnaire** to open the Questionnaire Builder. The builder provides a title
 field (max 255 characters) and a description field under **Questionnaire Settings**, and a **Create a new
