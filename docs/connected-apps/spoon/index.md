@@ -44,7 +44,7 @@ governed by consent and data sovereignty.
 - :material-wallet: **[Personal Data Wallet](personal-data-wallet.md)** — take ownership of your
     personal data and control what you share.
 
--   :material-database: **[Data Lake](data-lake.md)** — browse and upload anonymised study datasets.
+-   :material-database: **[Data Lake](data-lake.md)** — browse anonymised study datasets.
 
 </div>
 

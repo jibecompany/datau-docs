@@ -2,28 +2,12 @@
 
 ## Overview
 
-The **SPOON Dashboard** (v0.0.5) at [home.datau.jibe.cloud](https://home.datau.jibe.cloud) is the
-single entry point for all users — both citizens and researchers. It is the common home for the
-SPOON toolset.
+The **SPOON Dashboard** is the SPOON Digital Toolset entry point for all users — both citizens and researchers. 
+It is the 'Home' for the SPOON Digital Toolset.
 
-After you log in with a DataU account, the Home Dashboard automatically displays **only the tools
+After you log in with a DataU account, the SPOON Dashboard automatically displays **only the tools
 relevant to your account role**. Everyone — researchers and citizens alike — uses the same URL and
 login page.
-
-## Install on mobile
-
-To install it on a mobile device follow these steps:
-
-!!! info dx-fit "Scan the QR code with your phone camera"
-    ![SPOON Dashboard QR code](../../assets/spoon-dashboard-qr.png){ width="260" }
-
-### iOS
-
-**Share button |↑| → "Add to Home Screen"**
-
-### Android
-
-**Menu button ⋮ → "Add to Home Screen" or "Install app"**
 
 ## Getting started
 
@@ -33,6 +17,16 @@ To install it on a mobile device follow these steps:
 2. Click **Continue with DataU** to sign in with your DataU account.
 3. New users: click **Register** to create a DataU account first.
 4. After login you land on the Home Dashboard showing your available tools.
+
+??? info "Install on mobile"
+    To install it on a mobile device follow these steps:
+
+    !!! info dx-fit "Scan the QR code with your phone camera"
+        ![SPOON Dashboard QR code](../../assets/spoon-dashboard-qr.png){ width="260" }
+
+    **iOS:** Share button |↑| → "Add to Home Screen"
+
+    **Android:** Menu button ⋮ → "Add to Home Screen" or "Install app"
 
 ### Navigation
 
@@ -58,11 +52,15 @@ additional information.
     - **Questionnaire Tool** — create and manage food-habits surveys (forms.datau.jibe.cloud)
     - **Spoon Data Lake** — explore anonymised study datasets (lake.datau.jibe.cloud)
 
-!!! note "Figure 1.1 — SPOON Dashboard (researcher account) showing Questionnaire Tool and Data Lake"
-    ![SPOON Dashboard, researcher account](../../assets/spoon-dashboard-researcher.png)
+!!! info "Figure 1.1 — SPOON Dashboard (researcher account) showing Questionnaire Tool and Data Lake"
+    ![SPOON Dashboard, researcher account, web](../../assets/spoon-dashboard-researcher-web_framed.png){ width="75%" }
+    ![SPOON Dashboard, researcher account, mobile](../../assets/spoon-dashboard-researcher-mobile_framed.png){ width="23%" }
+    { .dx-pair-row }
 
-!!! note "Figure 1.2 — SPOON Dashboard (citizen account) showing all four available tools"
-    ![SPOON Dashboard, citizen account](../../assets/spoon-dashboard-citizen.png)
+!!! info "Figure 1.2 — SPOON Dashboard (citizen account) showing all four available tools"
+    ![SPOON Dashboard, citizen account, web](../../assets/spoon-dashboard-citizen-web_framed.png){ width="75%" }
+    ![SPOON Dashboard, citizen account, mobile](../../assets/spoon-dashboard-citizen-mobile_framed.png){ width="23%" }
+    { .dx-pair-row }
 
 ## User profile & account
 

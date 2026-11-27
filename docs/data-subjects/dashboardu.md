@@ -1,20 +1,7 @@
 # DashboardU User Guide
 
-**DashboardU** is the DataU Dashboard where you can control and monitor how your data is shared.   
-## **_Available on Mobile & Web_**
-
-To install it on a mobile device follow these steps:
-
-!!! info dx-fit "Scan the QR code with your phone camera"
-    ![DataU QR code](../assets/datau-prod-qr.png){ width="260" }
-
-## IOS
-
-**Share button |↑| → "Add to Home Screen"**
-
-## Android
-
-**Menu button ⋮  → "Add to Home Screen" or "Install app"**
+**DashboardU** is the DataU Dashboard where you can control and monitor how your data is shared.
+It is available on **mobile & web**.
 
 ## Sign up - Registering a new account
 
@@ -30,6 +17,16 @@ To install it on a mobile device follow these steps:
 2. You are redirected to the DataU Sign in page.
 3. Enter your credentials and click **Sign in**.
 4. You can now start sharing data with any DataU-connected applications.
+
+??? info "Install on mobile"
+    To install it on a mobile device follow these steps:
+
+    !!! info dx-fit "Scan the QR code with your phone camera"
+        ![DataU QR code](../assets/datau-prod-qr.png){ width="260" }
+
+    **iOS:** Share button |↑| → "Add to Home Screen"
+
+    **Android:** Menu button ⋮ → "Add to Home Screen" or "Install app"
 
 ## My Data
 
@@ -47,7 +44,8 @@ occurred yet.
 - **Language** — change the display language.
 - **Terms and conditions** — view the platform T&Cs.
 - **Help** — access DataU tutorial.
-- **Log out** — sign out of DataU.
+
+To sign out, tap your **avatar** (your initials, top right of every screen) and choose **Log out**.
 
 !!! info "My Settings view"
     ![My Settings web](../assets/datau-my-settings-web_framed.png){ width="75%" }

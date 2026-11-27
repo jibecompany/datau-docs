@@ -2,8 +2,7 @@
 
 ## Overview
 
-The **Questionnaire Tool** (v0.0.18) at [forms.datau.jibe.cloud](https://forms.datau.jibe.cloud) —
-referred to in WP2 documentation as the *Questionnaire Generator* — is the researcher-facing survey
+The **Questionnaire Tool** referred to in WP2 documentation as the *Questionnaire Generator* — is the researcher-facing survey
 platform of the SPOON toolset.
 
 It lets research teams design, publish, and manage multi-format questionnaires that collect data on
@@ -16,27 +15,38 @@ collected securely and linked to citizen DataU accounts, ensuring consent-based 
 throughout. Collected data can be exported as CSV and uploaded to the Spoon Data Lake for anonymised
 analysis.
 
+## Getting started
+
+1. Navigate to [https://forms.datau.jibe.cloud](https://forms.datau.jibe.cloud), or open it from
+   the SPOON Dashboard.
+2. Log in with your DataU account.
+3. The home screen shows **Welcome, [Name]!**. If the Questionnaire Tool is not linked to DataU yet,
+   click **Connect Questionnaire Tool** to link it — you need to do this before you get started.
+4. Once linked, the home screen lists your questionnaires.
+
+??? info "Install on mobile"
+    To install it on a mobile device follow these steps:
+
+    !!! info dx-fit "Scan the QR code with your phone camera"
+        ![Questionnaire Tool QR code](../../assets/questionnaire-qr.png){ width="260" }
+
+    **iOS:** Share button |↑| → "Add to Home Screen"
+
+    **Android:** Menu button ⋮ → "Add to Home Screen" or "Install app"
+
 !!! info "Citizen view"
-    Citizens who open the Questionnaire Tool from their account see only the questionnaires they have
-    responded to. The view is **read-only** and shows no creation options.
+    Citizens see only the questionnaires they have responded to. The view is **read-only** and shows
+    no creation options.
 
-!!! note "Figure 2.1 — Questionnaire Tool (citizen view) showing no responded questionnaires yet"
-    ![Questionnaire Tool, citizen view](../../assets/questionnaire-citizen.png)
+!!! info "Figure 2.1a — Questionnaire Tool (citizen view) before it is connected to DataU"
+    ![Questionnaire Tool connect prompt, web](../../assets/connect-forms-web_framed.png){ width="75%" }
+    ![Questionnaire Tool connect prompt, mobile](../../assets/connect-forms-mobile_framed.png){ width="23%" }
+    { .dx-pair-row }
 
-## Install on mobile
-
-To install it on a mobile device follow these steps:
-
-!!! info dx-fit "Scan the QR code with your phone camera"
-    ![Questionnaire Tool QR code](../../assets/questionnaire-qr.png){ width="260" }
-
-### iOS
-
-**Share button |↑| → "Add to Home Screen"**
-
-### Android
-
-**Menu button ⋮ → "Add to Home Screen" or "Install app"**
+!!! info "Figure 2.1b — Questionnaire Tool (citizen view) listing the questionnaires you have responded to"
+    ![Questionnaire Tool, citizen view, web](../../assets/forms-user-web_framed.png){ width="75%" }
+    ![Questionnaire Tool, citizen view, mobile](../../assets/forms-user-mobile_framed.png){ width="23%" }
+    { .dx-pair-row }
 
 ## Managing questionnaires
 
@@ -49,41 +59,43 @@ The home page lists all questionnaires. Each card displays:
 
 ### Actions available per questionnaire
 
-- **View** — preview the questionnaire as respondents see it
-- **Duplicate** — copy it as a new starting point
+- **View** — view the questionnaire as a respondent
+- **Edit** — edit your own questionnaires or the ones you are a collaborator on
+- **Make a copy** — copy another questionnaire as a new starting point, translated in a language of your choice
 - **Responses** — view all submissions and export as CSV
 
-!!! note "Figure 2.2 — Questionnaire Tool home (researcher) showing questionnaire cards with status, questions count and responses"
-    ![Questionnaire Tool home, researcher](../../assets/questionnaire-home.png)
+!!! info "Figure 2.2 — Questionnaire Tool home (researcher) showing questionnaire cards with status, questions count and responses"
+    ![Questionnaire Tool home, researcher, web](../../assets/forms-researcher-web_framed.png){ width="75%" }
+    ![Questionnaire Tool home, researcher, mobile](../../assets/forms-researcher-mobile_framed.png){ width="23%" }
+    { .dx-pair-row }
 
 ## Building a questionnaire
 
 Click **Create a new Questionnaire** to open the Questionnaire Builder. The builder provides a title
-field (max 255 characters), a description field, Questionnaire Settings, and a **Create a new
+field (max 255 characters) and a description field under **Questionnaire Settings**, and a **Create a new
 Question** button.
 
 ### Supported question types
 
 - **Short text** — free-text single-line answer
-- **Single choice** — radio buttons, one answer only
-- **Multiple choice** — checkboxes, select all that apply (with optional min/max limits)
-- **Scale** — numeric rating 1–5 with custom end labels
+- **Multiple choice** — radio buttons, one answer only
+- **Checkbox** — checkboxes, select all that apply
+- **Dropdown** — select from a fixed list of options
 - **Ranking** — drag-and-drop ordering with a maximum selection limit
-- **Image upload** — respondents upload photos (can be marked optional)
-- **Matching / Connect** — connect items to positions
-- **Likert / Agreement** — agree/disagree statements rated 1–5
+- **Rating** — rate with a 1-5 star option
+- **Linear Scale** — numeric rating with custom number of points and labels
+- **Multiple Choice grid** — multiple statements with a scale for each
+- **Image upload** — respondents upload photos
 
 ### Saving and publishing
 
 - **Preview** — see the respondent view at any time
 - **Save** — save a draft without publishing
-- **Publish** — publish the questionnaire; to be able to publish the questionnaire all data types used in the questionnaire must be approved first (not in pending state)
-- **Share** — generate a shareable link for respondents
+- **Publish** — publish the questionnaire - available after first saving
+- **Share** — generate a shareable link for respondents - available after publishing
 
-Questions marked with **\*** are required.
-
-!!! note "Figure 2.3 — Questionnaire Builder with title, description fields and Create a new Question button"
-    ![Questionnaire Builder](../../assets/questionnaire-builder.png)
+!!! info "Figure 2.3 — Questionnaire Builder with title, description fields and Create a new Question button"
+    ![Questionnaire Builder](../../assets/forms-builder-web_framed.png)
 
 ## Viewing & exporting responses
 
@@ -93,11 +105,10 @@ Open **Responses** on any questionnaire to see all submissions. Each response sh
 - **Submitted by** (email address of respondent)
 - All answers, including "No Response" for skipped questions
 
-Click **Export CSV** (top-right) to download all responses as a spreadsheet for external analysis or
-upload to the Data Lake.
+Click **Export CSV** (top-right) to download all responses as a spreadsheet for external analysis.
 
-!!! note "Figure 2.4 — Responses page showing individual submissions with timestamp, respondent email and all answers"
-    ![Questionnaire responses page](../../assets/questionnaire-responses.png)
+!!! info "Figure 2.4 — Responses page showing individual submissions with timestamp, respondent email and all answers"
+    ![Questionnaire responses page](../../assets/forms-responses-web_framed.png)
 
 ## Sidebar
 
