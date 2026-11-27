@@ -17,6 +17,9 @@ service ProxyUIntegration {
     rpc Correlation (CorrelationRequest) returns (stream CorrelationResponse);
     rpc SubmitDocument (SubmitDocumentRequest) returns (SubmitDocumentResponse);
     rpc Permission (PermissionRequest) returns (stream PermissionResponse);
+    // PermissionBatch requests several permissions of one data subject behind a single batch id. The data
+    // subject fetches and answers them all from one DashboardU link or QR code.
+    rpc PermissionBatch (PermissionBatchRequest) returns (stream PermissionBatchResponse);
     rpc Data (stream DataRequest) returns (stream DataResponse);
 
     rpc GetDataIdentificationGraph(DataIDGraphRequest) returns (DataIDGraphResponse);
@@ -52,8 +55,8 @@ message PermissionRequest {
     bytes process = 3; // 16 bytes UUIDv4
     bytes reason = 4; // 16 bytes UUIDv4
     bytes policy = 5; // 32 bytes SHA3-256 hash
-    uint64 from = 6; // Unix UTC timestamp
-    uint64 until = 7; // Unix UTC timestamp
+    uint64 from = 6; // Unix UTC timestamp, in seconds
+    uint64 until = 7; // Unix UTC timestamp, in seconds
     uint32 amount = 8;
     uint32 level = 9;
     uint32 reward_points = 10;
@@ -69,6 +72,25 @@ message PermissionResponse {
 message PermissionResult {
     string permission_message = 1;
     bool granted = 2;
+}
+
+// PermissionBatchRequest holds 1 to 100 requests, all for the same data subject and no two for the same data and process.
+// Every request keeps its own metadata and becomes its own permission.
+message PermissionBatchRequest {
+    repeated PermissionRequest requests = 1;
+}
+
+message PermissionBatchCreated {
+    string batch_id = 1; // goes in the DashboardU link as batch=<batch_id>
+    string recipient = 2; // url-safe base64 of this ProxyU's 32 bytes ed25519 public key; goes in the link as dp=<recipient>
+}
+
+// PermissionBatchResponse is first the created batch, then one result per request as the data subject answers
+message PermissionBatchResponse {
+    oneof response {
+        PermissionBatchCreated batch = 1;
+        PermissionResult permission_result = 2;
+    }
 }
 
 message DataField {
@@ -123,6 +145,7 @@ message DataDeleteResponse {
 
 message DataNopRequest {}
 
+// requests sent to the proxyu server by the client
 message DataRequest {
     oneof request {
         DataRetrieveRequest retrieve_request = 1;
@@ -133,6 +156,7 @@ message DataRequest {
     }
 }
 
+// proxyu server responses which in fact are requests for the client
 message DataResponse {
     oneof response {
         DataRetrieveRequest retrieve_request = 1;

@@ -64,7 +64,7 @@ You will get the following message back:
 
 | Message | `correlation_message` |
 | --- | --- |
-| `CorrelationResponse` | String; Correlation message you must encode into a QR-code for the data subject to scan |
+| `CorrelationResponse` | String; URL-safe base64 correlation message you must encode into a QR-code for the data subject to scan |
 
 Once the data subject has scanned this QR-code, dashboardU will contact your
 proxyU, causing it to contact your application with the following
@@ -120,15 +120,15 @@ permission request.
 The permission request message can be generated for you by proxyU by sending
 this `PermissionRequest`:
 
-| Message | `public_key` | `data` | `process` | `reason` | `policy` | `from` | `until` | `amount` | `level` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `PermissionRequest` | Bytes; 32-byte public key of the data subject | Bytes; 16-byte UUIDv4 identifying the data requested in the [data identification graph](https://github.com/jibecompany/docsu#data-identification-graph) | Bytes; 16-byte UUIDv4 value indicating your internal process | Bytes; 16-byte UUIDv4 value of the reason | Bytes; 32-byte SHA3-256 hash of the previously published legal policy | Integer; Unix UTC timestap from when this permission is valid | Integer; Unix UTC timestap until when this permission is valid | Integer; how often this data will be retrieved, `0` sets no limit | Integer; the lowest level of data subject identification required |
+| Message | `public_key` | `data` | `process` | `reason` | `policy` | `from` | `until` | `amount` | `level` | `reward_points` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `PermissionRequest` | Bytes; 32-byte public key of the data subject | Bytes; 16-byte UUIDv4 identifying the data requested in the [data identification graph](https://github.com/jibecompany/docsu#data-identification-graph) | Bytes; 16-byte UUIDv4 value indicating your internal process | Bytes; 16-byte UUIDv4 value of the reason | Bytes; 32-byte SHA3-256 hash of the previously published legal policy | Integer; Unix UTC timestamp, **in seconds**, from when this permission is valid | Integer; Unix UTC timestamp, **in seconds**, until when this permission is valid | Integer; how often this data will be retrieved, `0` sets no limit | Integer; the lowest level of data subject identification required | Integer; points awarded to the data subject for granting this permission, `0` for none |
 
 You will get the following response:
 
 | Message | `permission_message` |
 | --- | --- |
-| `PermissionResponse` | String; permission request message you must encode into a QR-code for the data subject to scan  |
+| `PermissionResponse` | String; URL-safe base64 permission request message you must encode into a QR-code for the data subject to scan  |
 
 Once the data subject grants the permission, you will receive the following
 `PermissionResponse`. Notice that you do not see where the requested data will
@@ -138,6 +138,48 @@ correct routing is handled by proxyU.
 | Message | `granted` |
 | --- | --- |
 | `PermissionResponse` | Boolean; whether the permission has been granted |
+
+#### Permission Batches
+
+To ask for many fields at once, call `PermissionBatch` instead of calling
+`Permission` once per field. proxyU keeps the requests, and you give the data
+subject a single short link or QR code for all of them. The data subject
+approves or declines them together in dashboardU. Each request is still its
+own permission, with its own result, and the data subject can revoke each one
+separately later.
+
+| Message | `requests` |
+| --- | --- |
+| `PermissionBatchRequest` | repeated `PermissionRequest`; 1 to 100, as described above |
+
+Every request carries its own metadata (process, reason, policy, validity,
+amount, level and reward points), so these may differ within a batch. Two
+things may not:
+
+- every request must have the same `public_key`, because a batch is opened
+  and answered by one data subject;
+- no two requests may ask for the same `data` UUID under the same `process`,
+  because a permission is one per recipient, subject, data and process:
+  dashboardU refuses a second one. The same data under another process is
+  another permission.
+
+A batch that is empty, has more than 100 requests, breaks either rule, or
+carries a malformed key or UUID is rejected with the `INVALID_ARGUMENT` gRPC
+status.
+
+The first response carries the batch:
+
+| Message | `batch_id` | `recipient` |
+| --- | --- | --- |
+| `PermissionBatchCreated` | String; identifies the batch | String; URL-safe base64 of this proxyU's 32-byte public key |
+
+Both are URL-safe, so build the dashboardU link from them as they are:
+`https://<dashboardU host>/#/decode?batch=<batch_id>&dp=<recipient>`. Show it
+as a link or encode it into a QR code. It stays the same length for any number of requests.
+
+After that, you receive one `PermissionResult` for each request as the data
+subject answers. Its `permission_message` tells you which data it is for. The
+stream closes once every request has been answered, or after 72 hours.
 
 ### Data Management
 
