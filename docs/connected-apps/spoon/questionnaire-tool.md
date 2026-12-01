@@ -130,7 +130,7 @@ Click **Export CSV** (top-right) to download all responses as a spreadsheet for 
 
 ### v2.2.0 — 2026-11-30 { .dx-release }
 
-One-sentence summary of what this release brings.
+Version 2.2.0 is a minor update introducing the single logout functionality.
 
 **What's new**
 
@@ -149,6 +149,8 @@ One-sentence summary of what this release brings.
 
 **Improvements**
 
+Version 2.1.0 is a minor update adding AI translation features.
+
 - **Collapsible consent card:** the consent card is now collapsed by default after giving permission.
 
 **Bug fixes**
@@ -158,7 +160,7 @@ One-sentence summary of what this release brings.
 
 ### v2.0.0 — 2026-11-23 { .dx-release }
 
-One-sentence summary of what this release brings.
+Version 2.0.0 is a major update changing the way data nodes are assigned to questions.
 
 **What's new**
 
