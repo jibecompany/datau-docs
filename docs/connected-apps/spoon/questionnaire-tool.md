@@ -139,7 +139,7 @@ that a user is always logged in with the same account across all applications.
 
 ### v2.1.0 — 2026-11-25 { .dx-release }
 
-One-sentence summary of what this release brings.
+Version 2.1.0 is a minor update adding AI translation features.
 
 **What's new**
 
@@ -148,8 +148,6 @@ One-sentence summary of what this release brings.
 - **Customizable 'Other' label:** researchers can now customize label for the 'Other' option
 
 **Improvements**
-
-Version 2.1.0 is a minor update adding AI translation features.
 
 - **Collapsible consent card:** the consent card is now collapsed by default after giving permission.
 
