@@ -350,3 +350,16 @@
   gap: 1%;
 }
 
+
+/* ============================================================
+   Release notes — version headings: `### vX.Y.Z — date { .dx-release }`
+   ============================================================ */
+.md-typeset h3.dx-release {
+  color: var(--md-primary-fg-color);
+  border-left: 4px solid var(--md-primary-fg-color);
+  padding-left: 0.6em;
+}
+[data-md-color-scheme="slate"] .md-typeset h3.dx-release {
+  color: #4aa3c7;
+  border-left-color: #4aa3c7;
+}

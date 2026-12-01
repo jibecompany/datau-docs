@@ -99,7 +99,7 @@ Question** button.
 !!! info "Figure 2.3 — Questionnaire Builder with title, description fields and Create a new Question button"
     ![Questionnaire Builder](../../assets/forms-builder-web_framed.png)
 
-## Viewing & exporting responses
+### Viewing & exporting responses
 
 Open **Responses** on any questionnaire to see all submissions. Each response shows:
 
@@ -117,3 +117,50 @@ Click **Export CSV** (top-right) to download all responses as a spreadsheet for 
 - **Connected Apps** — quick link back to the SPOON Dashboard
 - **Documents → Terms & Conditions** — platform T&Cs PDF
 - Your user profile: name, email, initials avatar
+
+## Release notes
+
+<!--
+  Newest release first. Copy the block below for each new release (keep { .dx-release }
+  on the version heading — it gives it the brand colour).
+  Keep the summary to one plain-language sentence for citizens and researchers;
+  each bullet is **Feature name:** followed by what changed and why it matters.
+  Optional: add a framed screenshot in an !!! info box under the summary.
+-->
+
+### v2.2.0 — 2026-11-30 { .dx-release }
+
+One-sentence summary of what this release brings.
+
+**What's new**
+
+- **Single Logout:** Logging out in one of the apps (SPOON tools or DataU) logs the user out from the other apps too so
+that a user is always logged in with the same account across all applications.
+
+### v2.1.0 — 2026-11-25 { .dx-release }
+
+One-sentence summary of what this release brings.
+
+**What's new**
+
+- **AI Translation of the questionnaire's content:** researchers can now translate an existing questionnaire in another
+  language through 'Make a copy' process; viewers can translate the questionnaire's content by changing the application language.
+- **Customizable 'Other' label:** researchers can now customize label for the 'Other' option
+
+**Improvements**
+
+- **Collapsible consent card:** the consent card is now collapsed by default after giving permission.
+
+**Bug fixes**
+
+- **Preview shown empty fields when nothing is filling in for some titles/descriptions:** preview now shows the placeholder values instead when no value was provided
+
+
+### v2.0.0 — 2026-11-23 { .dx-release }
+
+One-sentence summary of what this release brings.
+
+**What's new**
+
+- **Data Node AI Registration with manual fallback:** the data node behind a question is now automatically chosen by an
+AI making researchers' life easier when designing questionnaires.
