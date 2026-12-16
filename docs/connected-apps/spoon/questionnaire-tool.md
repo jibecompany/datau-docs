@@ -121,46 +121,326 @@ Click **Export CSV** (top-right) to download all responses as a spreadsheet for 
 ## Release notes
 
 <!--
-  Newest release first. Copy the block below for each new release (keep { .dx-release }
-  on the version heading — it gives it the brand colour).
-  Keep the summary to one plain-language sentence for citizens and researchers;
-  each bullet is **Feature name:** followed by what changed and why it matters.
-  Optional: add a framed screenshot in an !!! info box under the summary.
+  Newest release first. Copy a block for each new release, inside the "All versions" box; write the version heading
+  as <h3 class="dx-release">vX.Y.Z</h3> (brand colour, and kept out of the right-hand table of contents).
+  Keep the summary to one plain-language sentence;
+  each bullet is under one of Features/Bug Fixes/Chores/Documentation/Refactors followed by what changed and why it matters.
 -->
 
-### v2.2.0 — 2026-11-30 { .dx-release }
+??? info "All versions"
 
-Version 2.2.0 is a minor update introducing the single logout functionality.
+    <h3 class="dx-release">v2.3.0</h3>
 
-**What's new**
+    Version 2.3.0 is a minor update for questionnaire autosave in the builder.
 
-- **Single Logout:** Logging out in one of the apps (SPOON tools or DataU) logs the user out from the other apps too so
-that a user is always logged in with the same account across all applications.
+    **Features**
 
-### v2.1.0 — 2026-11-25 { .dx-release }
+    - builder: autosave changes and remove the Save button
+    - builder: start new questionnaires and questions with placeholder titles
+    - builder: stop autosave and ask to reload when the questionnaire was changed elsewhere
+    - admin: let researchers who are admins see the Data Descriptions page
 
-Version 2.1.0 is a minor update adding AI translation features.
+    <h3 class="dx-release">v2.2.1</h3>
 
-**What's new**
+    Version 2.2.1 is a patch release fixing data-lake uploads.
 
-- **AI Translation of the questionnaire's content:** researchers can now translate an existing questionnaire in another
-  language through 'Make a copy' process; viewers can translate the questionnaire's content by changing the application language.
-- **Customizable 'Other' label:** researchers can now customize label for the 'Other' option
+    **Bug Fixes**
 
-**Improvements**
+    - data lake: upload responses as soon as they are submitted
+    - consent: ask for consent again when a question has no granted answer
 
-- **Collapsible consent card:** the consent card is now collapsed by default after giving permission.
+    <h3 class="dx-release">v2.2.0</h3>
 
-**Bug fixes**
+    Version 2.2.0 is a minor update introducing the single logout functionality.
 
-- **Preview shown empty fields when nothing is filling in for some titles/descriptions:** preview now shows the placeholder values instead when no value was provided
+    **Features**
 
+    - auth: log out of all SPOON tools and DataU at once (single logout)
 
-### v2.0.0 — 2026-11-23 { .dx-release }
+    <h3 class="dx-release">v2.1.0</h3>
 
-Version 2.0.0 is a major update changing the way data nodes are assigned to questions.
+    Version 2.1.0 is a minor update adding AI translation features.
 
-**What's new**
+    **Features**
 
-- **Data Node AI Registration with manual fallback:** the data node behind a question is now automatically chosen by an
-AI making researchers' life easier when designing questionnaires.
+    - translation: translate a questionnaire into another language with Make a copy
+    - translation: translate a questionnaire's content by changing the app language
+    - builder: customise the label of the "Other" option
+    - viewer: collapse the consent card after permission is given
+    - home: show formatted descriptions and coloured Owner/Collaborator labels on cards
+    - builder: name empty options "Option 3", "Row 2" instead of leaving them blank
+    - share: explain why a draft's link can't be copied yet
+
+    **Bug Fixes**
+
+    - preview: show placeholders for empty titles and descriptions
+    - responses: show collaborators and admins only their own response
+    - viewer: scroll wide scales inside their row on phones
+    - export: disable Export CSV when there are no responses
+    - builder: fix saving questionnaires with older photo questions
+
+    <h3 class="dx-release">v2.0.0</h3>
+
+    Version 2.0.0 is a major update changing the way data nodes are assigned to questions.
+
+    **Features**
+
+    - builder: assign each question's data node with AI, with a manual fallback
+    - builder: turn each photo upload zone into its own question with its own consent
+    - publish: publish a legal policy for each question
+    - admin: add a Data Descriptions page to review, filter and export process descriptions
+
+    <h3 class="dx-release">v1.1.0</h3>
+
+    Version 1.1.0 lets respondents give consent for all of a questionnaire's data in one step.
+
+    **Features**
+
+    - consent: request permission for all of a questionnaire's data types in one batch
+    - builder: lock a questionnaire's structure once it is published
+
+    **Bug Fixes**
+
+    - consent: keep the consent card visible until permission is granted
+    - viewer: stop "Questionnaire not found" flashing while loading
+
+    <h3 class="dx-release">v1.0.9</h3>
+
+    **Features**
+
+    - builder: reorder grid rows and headings by drag and drop
+    - export: add a DataU id header row to the CSV export
+
+    <h3 class="dx-release">v1.0.7</h3>
+
+    **Features**
+
+    - connect: connect to DataU in the same tab and return to the questionnaire
+    - app: always serve the latest version to returning users
+
+    <h3 class="dx-release">v1.0.4</h3>
+
+    **Features**
+
+    - builder: add photo upload questions with type and size limits
+    - builder: choose the question type first and offer only matching data types (v1.0.5)
+
+    <h3 class="dx-release">v1.0.3</h3>
+
+    **Features**
+
+    - builder: add multiple-choice grid questions
+    - viewer: show a progress bar
+    - preview: make the builder preview interactive and widen the viewer
+
+    <h3 class="dx-release">v1.0.2</h3>
+
+    **Features**
+
+    - data lake: anonymise responses with the Personal Data Analyser (PDA) before upload
+
+    <h3 class="dx-release">v1.0.0</h3>
+
+    First stable release.
+
+    <h3 class="dx-release">v0.0.28</h3>
+
+    **Bug Fixes**
+
+    - builder: fix the delete dialog not loading the questionnaire
+
+    <h3 class="dx-release">v0.0.27</h3>
+
+    **Bug Fixes**
+
+    - responses: show a questionnaire's responses only to its owner, collaborators and admins
+
+    <h3 class="dx-release">v0.0.26</h3>
+
+    **Features**
+
+    - builder: add labels to intermediate scale points
+
+    <h3 class="dx-release">v0.0.25</h3>
+
+    **Refactors**
+
+    - app: split questionnaire management from the respondent flow and remove reactstrap
+
+    <h3 class="dx-release">v0.0.24</h3>
+
+    **Chores**
+
+    - app: remove the service worker so returning users no longer get an old version
+
+    <h3 class="dx-release">v0.0.23</h3>
+
+    **Bug Fixes**
+
+    - builder: fix saving question images
+
+    <h3 class="dx-release">v0.0.22</h3>
+
+    **Features**
+
+    - responses: keep responses when shared data is removed, and show why an answer has no data
+    - consent: keep an audit of permissions
+
+    <h3 class="dx-release">v0.0.21</h3>
+
+    **Features**
+
+    - api: add an integration API for other services
+
+    <h3 class="dx-release">v0.0.20</h3>
+
+    **Features**
+
+    - consent: ask for consent before a questionnaire is submitted
+    - viewer: fill in answers automatically from data already shared
+    - app: new icon and name for the mobile home-screen shortcut
+
+    <h3 class="dx-release">v0.0.19</h3>
+
+    **Features**
+
+    - export: add data id descriptions to the CSV header and show dates in local time
+
+    <h3 class="dx-release">v0.0.18</h3>
+
+    **Features**
+
+    - home: show the published status on questionnaire cards
+
+    **Bug Fixes**
+
+    - builder: stop a copy inheriting the original's data id and published status
+
+    <h3 class="dx-release">v0.0.17</h3>
+
+    **Features**
+
+    - app: add Slovenian
+
+    <h3 class="dx-release">v0.0.16</h3>
+
+    **Features**
+
+    - data lake: send responses to the Spoon Data Lake, tokenising personal data
+
+    <h3 class="dx-release">v0.0.15</h3>
+
+    **Features**
+
+    - home: show researchers the questionnaires they responded to
+    - home: show a role badge on questionnaire cards
+    - admin: approve suggested data types
+
+    <h3 class="dx-release">v0.0.14</h3>
+
+    **Features**
+
+    - builder: suggest new data types for approval
+
+    <h3 class="dx-release">v0.0.13</h3>
+
+    **Features**
+
+    - builder: pick a data id from a searchable list with collapsible groups
+
+    <h3 class="dx-release">v0.0.12</h3>
+
+    **Features**
+
+    - builder: add an "Other" option with free text to multiple choice and checkbox questions
+
+    <h3 class="dx-release">v0.0.11</h3>
+
+    **Features**
+
+    - viewer: let researchers respond to questionnaires they don't own
+
+    <h3 class="dx-release">v0.0.10</h3>
+
+    **Features**
+
+    - builder: group data ids by category in the selector
+
+    <h3 class="dx-release">v0.0.9</h3>
+
+    **Features**
+
+    - home: add more information to the home page, for signed-in and signed-out visitors
+    - app: show the language switcher before sign-in
+
+    <h3 class="dx-release">v0.0.8</h3>
+
+    **Documentation**
+
+    - docs: replace the placeholder Terms & Conditions
+
+    <h3 class="dx-release">v0.0.7</h3>
+
+    **Features**
+
+    - consent: retry the permission flow when it was abandoned in DashboardU
+
+    <h3 class="dx-release">v0.0.6</h3>
+
+    **Chores**
+
+    - app: build app links from the environment's domain
+
+    <h3 class="dx-release">v0.0.5</h3>
+
+    **Features**
+
+    - viewer: keep headers visible while scrolling
+    - viewer: validate each answer when it is given
+
+    <h3 class="dx-release">v0.0.4</h3>
+
+    **Features**
+
+    - responses: save responses only after permission is approved
+    - builder: cleaner question builder layout
+    - builder: allow collaborators to be edited at any time
+    - app: add the EU logo to the footer
+
+    **Bug Fixes**
+
+    - builder: fix editing a copy of a published questionnaire
+    - responses: fix responses for citizens
+
+    <h3 class="dx-release">v0.0.3</h3>
+
+    **Features**
+
+    - data: register data types created by questionnaires in the DataU data graph
+
+    **Bug Fixes**
+
+    - builder: fix publishing and deleting questions
+
+    <h3 class="dx-release">v0.0.2</h3>
+
+    **Bug Fixes**
+
+    - auth: tie the DataU connection link to the signed-in user, so no one else can use it
+
+    **Chores**
+
+    - app: also publish the Docker image with the latest tag
+
+    <h3 class="dx-release">v0.0.1</h3>
+
+    First release.
+
+    **Features**
+
+    - builder: create questionnaires with text, multiple choice, checkbox, dropdown, ranking and rating questions
+    - builder: add images to questions
+    - builder: publish and delete questionnaires
+    - builder: invite collaborators; only owners can delete
+    - home: show questionnaires by user role
+    - auth: sign in with DataU
