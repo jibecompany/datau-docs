@@ -21,8 +21,9 @@ It is available on **mobile & web**.
 ??? info "Install on mobile"
     To install it on a mobile device follow these steps:
 
-    !!! info dx-fit "Scan the QR code with your phone camera"
-        ![DataU QR code](../assets/datau-prod-qr.png){ width="260" }
+    **Scan the QR code with your phone camera:**
+
+    ![DataU QR code](../assets/datau-prod-qr.png){ width="260" }
 
     **iOS:** Share button |↑| → "Add to Home Screen"
 
