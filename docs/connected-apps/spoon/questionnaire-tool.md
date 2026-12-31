@@ -17,13 +17,6 @@ analysis.
 
 ## Getting started
 
-1. Navigate to [https://forms.datau.jibe.cloud](https://forms.datau.jibe.cloud), or open it from
-   the SPOON Dashboard.
-2. Log in with your DataU account.
-3. The home screen shows **Welcome, [Name]!**. If the Questionnaire Tool is not linked to DataU yet,
-   click **Connect Questionnaire Tool** to link it — you need to do this before you get started.
-4. Once linked, the home screen lists your questionnaires.
-
 ??? info "Install on mobile"
     To install it on a mobile device follow these steps:
 
@@ -34,6 +27,13 @@ analysis.
     **iOS:** Share button |↑| → "Add to Home Screen"
 
     **Android:** Menu button ⋮ → "Add to Home Screen" or "Install app"
+
+1. Navigate to [https://forms.datau.jibe.cloud](https://forms.datau.jibe.cloud), or open it from
+   the SPOON Dashboard or from the mobile app.
+2. Log in with your DataU account.
+3. The home screen shows **Welcome, [Name]!**. If the Questionnaire Tool is not linked to DataU yet,
+   click **Connect Questionnaire Tool** to link it — you need to do this before you get started.
+4. Once linked, the home screen lists your questionnaires.
 
 ## Citizen View
 Citizens see only the questionnaires they have responded to. The view is **read-only** and shows no creation options.

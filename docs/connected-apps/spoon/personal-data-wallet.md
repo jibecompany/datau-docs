@@ -20,14 +20,6 @@ you have shared and with whom via [DashboardU](../../data-subjects/dashboardu.md
 
 ## Getting started
 
-1. Navigate to [https://wallet.datau.jibe.cloud](https://wallet.datau.jibe.cloud), or open it from
-   the SPOON Dashboard.
-2. Log in with your DataU account.
-3. The home screen shows **Welcome, [Name]!**. If your wallet is not linked to DataU yet, click
-   **Connect My Wallet** to link it — you need to do this before adding data.
-4. Once linked, the home screen lists your data items by category. If no items exist yet, click
-   **+ Create a new Data Item** to add your first one.
-
 ??? info "Install on mobile"
     To install it on a mobile device follow these steps:
 
@@ -38,6 +30,16 @@ you have shared and with whom via [DashboardU](../../data-subjects/dashboardu.md
     **iOS:** Share button |↑| → "Add to Home Screen"
 
     **Android:** Menu button ⋮ → "Add to Home Screen" or "Install app"
+
+
+1. Navigate to [https://wallet.datau.jibe.cloud](https://wallet.datau.jibe.cloud), or open it from
+   the SPOON Dashboard or from the mobile app.
+2. Log in with your DataU account.
+3. The home screen shows **Welcome, [Name]!**. If your wallet is not linked to DataU yet, click
+   **Connect My Wallet** to link it — you need to do this before adding data.
+4. Once linked, the home screen lists your data items by category. If no items exist yet, click
+   **+ Create a new Data Item** to add your first one.
+
 
 !!! info "Figure 3.1a — Home screen before the wallet is connected to DataU"
     ![Wallet home screen before connecting, web](../../assets/wallet-connect-web_framed.png){ width="75%" }

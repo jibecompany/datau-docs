@@ -16,10 +16,6 @@ while remaining GDPR-compliant.
 
 ## Getting started
 
-1. Navigate to [https://lake.datau.jibe.cloud](https://lake.datau.jibe.cloud).
-2. Click **Explore the lake** to go directly to the Datasets list, or **Log in** (top-right) to
-   authenticate.
-
 ??? info "Install on mobile"
     To install it on a mobile device follow these steps:
 
@@ -30,6 +26,10 @@ while remaining GDPR-compliant.
     **iOS:** Share button |↑| → "Add to Home Screen"
 
     **Android:** Menu button ⋮ → "Add to Home Screen" or "Install app"
+
+1. Navigate to [https://lake.datau.jibe.cloud](https://lake.datau.jibe.cloud) or open it from the SPOON Dashboard or from the mobile app.
+2. Click **Explore the lake** to go directly to the Datasets list, or **Log in** (top-right) to
+   authenticate.
 
 ## Browsing datasets
 

@@ -13,11 +13,6 @@ login page.
 
 ### Accessing the Dashboard
 
-1. Navigate to [https://home.datau.jibe.cloud](https://home.datau.jibe.cloud).
-2. Click **Continue with DataU** to sign in with your DataU account.
-3. New users: click **Register** to create a DataU account first.
-4. After login you land on the Home Dashboard showing your available tools.
-
 ??? info "Install on mobile"
     To install it on a mobile device follow these steps:
 
@@ -28,6 +23,11 @@ login page.
     **iOS:** Share button |↑| → "Add to Home Screen"
 
     **Android:** Menu button ⋮ → "Add to Home Screen" or "Install app"
+
+1. Navigate to [https://home.datau.jibe.cloud](https://home.datau.jibe.cloud) or open the mobile app.
+2. Click **Continue with DataU** to sign in with your DataU account.
+3. New users: click **Register** to create a DataU account first.
+4. After login you land on the Home Dashboard showing your available tools.
 
 ### Navigation
 
