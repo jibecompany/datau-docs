@@ -114,12 +114,12 @@ public class DemoService {
     private final ProxyUClient proxyUClient;  // SDK client
 
     // Generates a correlation message
-    public String createCorrelationMessage() {
+    public EncodedCorrelationMessage createCorrelationMessage() {
         return proxyUClient.createCorrelationMessage();
     }
 
     // Generates a permission-request message
-    public String createPermissionRequestMessage(...) {
+    public EncodedPermissionMessage createPermissionRequestMessage(...) {
         return proxyUClient.createPermissionRequestMessage(...);
     }
 }
