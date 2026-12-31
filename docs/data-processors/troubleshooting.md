@@ -18,7 +18,7 @@ dependency conflicts with the gRPC version bundled in the SDK. The SDK uses **`i
 docker --version
 
 # Check the container logs
-docker logs datau-demo-app
+docker logs dp-demo-app
 ```
 
 ## Cannot connect to ProxyU
@@ -27,8 +27,9 @@ docker logs datau-demo-app
 Error: io.grpc.StatusRuntimeException: UNAVAILABLE: io exception
 ```
 
-**Fix.** Ensure the ProxyU server is running and accessible at the configured host (default
-`proxyu0:9365`). This error is expected until you have a running ProxyU server.
+**Fix.** Ensure the ProxyU server is running and accessible at the host you set in
+`PROXYU_HOST`. If it is still `your-proxyu-host:443`, replace it with the endpoint you got from the support
+team.
 
 ## Certificate errors
 
@@ -36,7 +37,7 @@ Error: io.grpc.StatusRuntimeException: UNAVAILABLE: io exception
 Error: Certificate validation failed
 ```
 
-**Fix.** Verify that your certificates are in `src/main/resources/tls/`, are named correctly
+**Fix.** Verify that your certificates are in `src/main/resources/tls/prod/`, are named correctly
 (`proxyu0.key`, `proxyu0.crt`, `root.crt`), and were issued by the DataU CA.
 
 ## Port already in use
